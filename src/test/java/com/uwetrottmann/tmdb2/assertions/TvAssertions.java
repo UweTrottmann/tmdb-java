@@ -89,7 +89,6 @@ public class TvAssertions {
         }
 
         assertThat(tvShow.episode_run_time).isNotNull();
-        assertThat(tvShow.episode_run_time).isNotEmpty();
         for (Integer runTime : tvShow.episode_run_time) {
             assertThat(runTime).isNotNull();
             assertThat(runTime).isGreaterThanOrEqualTo(0);

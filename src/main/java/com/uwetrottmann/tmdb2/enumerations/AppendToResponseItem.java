@@ -32,6 +32,7 @@ public enum AppendToResponseItem {
 
     // Applies to TV Shows
     CONTENT_RATINGS("content_ratings"),
+    AGGREGATE_CREDITS("aggregate_credits"),
 
     // Applies to People
     MOVIE_CREDITS("movie_credits"),
