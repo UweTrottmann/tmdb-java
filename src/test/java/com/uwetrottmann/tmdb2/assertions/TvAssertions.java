@@ -135,6 +135,7 @@ public class TvAssertions {
         assertThat(tvSeason.id).isNotNull();
         assertThat(tvSeason.season_number).isNotNull();
         assertThat(tvSeason.season_number).isGreaterThanOrEqualTo(0);
+        assertThat(tvSeason.vote_average).isNotNull();
     }
 
     public static void assertTvSeason(TvSeason tvSeason) {

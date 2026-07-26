@@ -12,5 +12,6 @@ public class BaseTvSeason {
     public String poster_path;
     public Integer season_number;
     public Integer episode_count;
+    public Double vote_average;
     
 }
