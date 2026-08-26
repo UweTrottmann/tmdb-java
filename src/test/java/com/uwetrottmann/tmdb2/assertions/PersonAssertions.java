@@ -55,6 +55,7 @@ public class PersonAssertions {
         assertThat(person.imdb_id).isNotNull();
         assertThat(person.place_of_birth).isNotNull();
         assertThat(person.also_known_as).isNotNull();
+        assertThat(person.known_for_department).isNotNull();
     }
 
 
