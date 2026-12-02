@@ -3,6 +3,8 @@
 ## Next release
 
 * Update retrofit `2.11.0 -> 3.0.0`.
+* Deprecate `TvShow.episode_run_time`, [TMDB has replaced it](https://www.themoviedb.org/talk/6991e5ef788561978c1243c0)
+  with per episode runtime values, see `BaseTvEpisode.runtime`.
 
 ## 2.13.0 - 2025-10-22
 

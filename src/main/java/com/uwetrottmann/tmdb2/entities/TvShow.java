@@ -10,6 +10,10 @@ public class TvShow extends BaseTvShow {
 
     public List<Person> created_by;
     public List<Network> networks;
+    /**
+     * @deprecated TMDB has replaced this with per episode runtime values, see {@link BaseTvEpisode#runtime}.
+     */
+    @Deprecated
     public List<Integer> episode_run_time;
     public List<Genre> genres;
     public String homepage;
