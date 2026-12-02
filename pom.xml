@@ -13,8 +13,10 @@
     <inceptionYear>2013</inceptionYear>
 
     <properties>
+        <!-- https://lysine.dev/okhttp/changelogs/changelog/ -->
+        <versions.okhttp>4.12.0</versions.okhttp>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <project.reporting.sourceEncoding>UTF-8</project.reporting.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
 
     <licenses>
@@ -53,7 +55,7 @@
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>okhttp</artifactId>
-            <version>4.12.0</version>
+            <version>${versions.okhttp}</version>
         </dependency>
         <dependency>
             <groupId>com.google.code.gson</groupId>
@@ -73,17 +75,18 @@
             <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
+        <!-- https://github.com/assertj/assertj/releases -->
         <dependency>
             <groupId>org.assertj</groupId>
             <artifactId>assertj-core</artifactId>
             <version>3.27.7</version>
             <scope>test</scope>
         </dependency>
-        <!-- logging-interceptor version should match okhttp dependency of retrofit -->
+        <!-- logging-interceptor version should match okhttp dependency -->
         <dependency>
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>logging-interceptor</artifactId>
-            <version>4.12.0</version>
+            <version>${versions.okhttp}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -96,15 +99,17 @@
 
     <build>
         <plugins>
+            <!-- https://github.com/apache/maven-wrapper/releases -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-wrapper-plugin</artifactId>
-                <version>3.3.2</version>
+                <version>3.3.4</version>
             </plugin>
+            <!-- https://github.com/apache/maven-enforcer/releases -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.6.1</version>
+                <version>3.7.0</version>
                 <executions>
                     <execution>
                         <id>enforce-maven</id>
@@ -121,20 +126,55 @@
                     </execution>
                 </executions>
             </plugin>
+            <!-- https://github.com/apache/maven-compiler-plugin/releases -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.14.0</version>
+                <version>3.16.0</version>
                 <configuration>
-                    <source>1.8</source>
-                    <target>1.8</target>
+                    <release>8</release>
                 </configuration>
+            </plugin>
+            <!-- Also build javadoc to catch errors early -->
+            <!-- https://github.com/apache/maven-javadoc-plugin/releases -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <source>8</source>
+                    <!-- Disable checks for missing Javadoc comments -->
+                    <doclint>all,-missing</doclint>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <!-- Also install sources for non-release builds (to get API docs in IDEs) -->
+            <!-- https://github.com/apache/maven-source-plugin/releases -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.4.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
             <!-- https://github.com/apache/maven-release/releases -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-release-plugin</artifactId>
-                <version>3.1.1</version>
+                <version>3.3.1</version>
                 <configuration>
                     <arguments>-Dmaven.test.skip=true</arguments>
                     <localCheckout>true</localCheckout>
@@ -144,25 +184,28 @@
                     <tagNameFormat>v@{project.version}</tagNameFormat>
                 </configuration>
             </plugin>
+            <!-- https://github.com/apache/maven-surefire/releases -->
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.3</version>
+                <version>3.6.1</version>
             </plugin>
+            <!-- https://github.com/mojohaus/versions/releases -->
             <plugin>
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>versions-maven-plugin</artifactId>
-                <version>2.18.0</version>
+                <version>2.23.0</version>
             </plugin>
+            <!-- https://central.sonatype.org/publish/publish-portal-maven/#release-notes -->
             <plugin>
                 <groupId>org.sonatype.central</groupId>
                 <artifactId>central-publishing-maven-plugin</artifactId>
-                <version>0.8.0</version>
+                <version>0.12.0</version>
                 <extensions>true</extensions>
                 <configuration>
                     <publishingServerId>uwe-central</publishingServerId>
                     <autoPublish>true</autoPublish>
-                    <!-- Waiting until published takes minutes, just wait for validation -->
+                    <!-- Waiting until "published" takes minutes, just wait for validation -->
                     <waitUntil>validated</waitUntil>
                 </configuration>
             </plugin>
@@ -174,6 +217,7 @@
             <id>release</id>
             <build>
                 <plugins>
+                    <!-- https://github.com/apache/maven-gpg-plugin/releases -->
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-gpg-plugin</artifactId>
@@ -184,35 +228,6 @@
                                 <phase>verify</phase>
                                 <goals>
                                     <goal>sign</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-javadoc-plugin</artifactId>
-                        <version>3.11.2</version>
-                        <configuration>
-                            <source>8</source>
-                        </configuration>
-                        <executions>
-                            <execution>
-                                <id>attach-javadocs</id>
-                                <goals>
-                                    <goal>jar</goal>
-                                </goals>
-                            </execution>
-                        </executions>
-                    </plugin>
-                    <plugin>
-                        <groupId>org.apache.maven.plugins</groupId>
-                        <artifactId>maven-source-plugin</artifactId>
-                        <version>3.3.1</version>
-                        <executions>
-                            <execution>
-                                <id>attach-sources</id>
-                                <goals>
-                                    <goal>jar-no-fork</goal>
                                 </goals>
                             </execution>
                         </executions>
