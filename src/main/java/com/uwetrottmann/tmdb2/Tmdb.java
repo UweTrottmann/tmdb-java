@@ -46,12 +46,12 @@ import retrofit2.converter.gson.GsonConverterFactory;
 /**
  * Helper class for easy usage of the TMDB v3 API using retrofit.
  * <p>
- * <p>Create an instance of this class and then call any of the service methods.
+ * Create an instance of this class and then call any of the service methods.
  * <p>
- * <p>The service methods take care of constructing the required {@link Retrofit} instance and creating the service. It
- * is recommended you use your existing OkHttp client instance by overriding {@link #okHttpClient()}.
+ * The service methods take care of constructing the required {@link Retrofit} instance and creating the service. It is
+ * recommended you use your existing OkHttp client instance by overriding {@link #okHttpClient()}.
  * <p>
- * <p>Only one {@link Retrofit} instance is created upon the first and re-used for any consequent service method call.
+ * Only one {@link Retrofit} instance is created upon the first and re-used for any consequent service method call.
  */
 @SuppressWarnings("unused")
 public class Tmdb {
