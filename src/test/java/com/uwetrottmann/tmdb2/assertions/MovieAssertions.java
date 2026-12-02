@@ -70,7 +70,7 @@ public class MovieAssertions {
         assertThat(movie.production_companies.get(0).name).isEqualTo(testProductionCompany.name);
         assertThat(movie.production_countries).isNotEmpty();
         assertThat(movie.production_countries.get(0).iso_3166_1).isEqualTo("US");
-        assertThat(movie.production_countries.get(0).name).isEqualTo("United States of America");
+        assertThat(movie.production_countries.get(0).name).isEqualTo("United States");
         assertThat(movie.revenue).isGreaterThan(0);
         assertThat(movie.runtime).isEqualTo(TestData.testMovie.runtime);
         assertThat(movie.spoken_languages.get(0).iso_639_1).isEqualTo("en");

@@ -164,7 +164,7 @@ public class TestData {
         testTvShow.external_ids.facebook_id = "TheSimpsons";
         testTvShow.external_ids.freebase_mid = "/m/07c72";
         testTvShow.external_ids.freebase_id = "/en/the_simpsons";
-        testTvShow.external_ids.instagram_id= "thesimpsonsfox";
+        testTvShow.external_ids.instagram_id= "thesimpsons";
         testTvShow.external_ids.tvrage_id = 6190;
         testTvShow.external_ids.twitter_id = "thesimpsons";
         testTvShow.external_ids.wikidata_id = "Q886";
