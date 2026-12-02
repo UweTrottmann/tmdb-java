@@ -1,6 +1,6 @@
 # Changelog
 
-## Next release
+## 2.14.0 - 2026-12-02
 
 * Update retrofit `2.11.0 -> 3.0.0`.
 * Add `TvShow.aggregate_credits`, returned when using `AppendToResponseItem.AGGREGATE_CREDITS`. Thanks @amcintosh!
