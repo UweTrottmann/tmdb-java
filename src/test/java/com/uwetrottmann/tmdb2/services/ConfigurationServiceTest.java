@@ -150,6 +150,7 @@ public class ConfigurationServiceTest extends BaseTestCase {
                 "hi-IN",
                 "hr-HR",
                 "hu-HU",
+                "hy-AM",
                 "id-ID",
                 "it-IT",
                 "it-VA",
