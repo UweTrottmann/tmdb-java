@@ -5,6 +5,7 @@
 * Update retrofit `2.11.0 -> 3.0.0`.
 * Add `TvShow.aggregate_credits`, returned when using `AppendToResponseItem.AGGREGATE_CREDITS`. Thanks @amcintosh!
 * Add `vote_average` for TV season. Thanks @amcintosh!
+* Add `known_for_department` for a person. Thanks @amcintosh!
 * Deprecate `TvShow.episode_run_time`, [TMDB has replaced it](https://www.themoviedb.org/talk/6991e5ef788561978c1243c0)
   with per episode runtime values, see `BaseTvEpisode.runtime`.
 * Note: TMDB has added additional primary translation languages: Armenian (Armenia, `hy-AM`).
