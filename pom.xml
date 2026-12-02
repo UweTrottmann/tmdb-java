@@ -57,10 +57,11 @@
             <artifactId>okhttp</artifactId>
             <version>${versions.okhttp}</version>
         </dependency>
+        <!-- https://github.com/google/gson/releases -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
-            <version>2.11.0</version>
+            <version>2.15.0</version>
         </dependency>
         <dependency>
             <groupId>com.google.code.findbugs</groupId>
