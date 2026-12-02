@@ -31,6 +31,7 @@ public enum AppendToResponseItem {
     EXTERNAL_IDS("external_ids"),
 
     // Applies to TV Shows
+    AGGREGATE_CREDITS("aggregate_credits"),
     CONTENT_RATINGS("content_ratings"),
 
     // Applies to People

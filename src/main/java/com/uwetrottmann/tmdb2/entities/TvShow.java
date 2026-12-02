@@ -3,6 +3,7 @@
 
 package com.uwetrottmann.tmdb2.entities;
 
+import com.uwetrottmann.tmdb2.enumerations.AppendToResponseItem;
 import java.util.Date;
 import java.util.List;
 
@@ -32,6 +33,10 @@ public class TvShow extends BaseTvShow {
     // Following are used with append_to_response
     public Images images;
     public Credits credits;
+    /**
+     * When using {@link AppendToResponseItem#AGGREGATE_CREDITS}.
+     */
+    public TvCredits aggregate_credits;
     public TvExternalIds external_ids;
     public AlternativeTitles alternative_titles;
     public Changes changes;

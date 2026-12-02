@@ -146,14 +146,35 @@ public class TvServiceTest extends BaseTestCase {
         assertAlternativeTitles(titles);
     }
 
+    private static final int TEST_SHOW_GREYS_ANATOMY = 1416;
+
     @Test
     public void test_aggregateCredits() throws IOException {
         Call<TvCredits> call =
-                getUnauthenticatedInstance().tvService().aggregateCredits(1416 /* Grey's Anatomy */, null);
+                getUnauthenticatedInstance().tvService().aggregateCredits(TEST_SHOW_GREYS_ANATOMY, null);
         TvCredits credits = call.execute().body();
         assertThat(credits).isNotNull();
         assertThat(credits.id).isPositive();
+        assertAggregateCredits(credits);
+    }
 
+    @Test
+    public void test_tvShow_with_append_aggregateCredits() throws IOException {
+        Call<TvShow> call = getUnauthenticatedInstance().tvService().tv(
+                TEST_SHOW_GREYS_ANATOMY,
+                null,
+                new AppendToResponse(AppendToResponseItem.AGGREGATE_CREDITS)
+        );
+        TvShow show = call.execute().body();
+        assertThat(show).isNotNull();
+        assertThat(show.aggregate_credits).isNotNull();
+        assertAggregateCredits(show.aggregate_credits);
+    }
+
+    /**
+     * Asserts aggregate credits of Grey's Anatomy.
+     */
+    private static void assertAggregateCredits(TvCredits credits) {
         assertThat(credits.cast).isNotEmpty();
         // cast is ordered, so Ellen which has all values is always first
         TvCastCredit ellenPompeo = credits.cast.get(0);
