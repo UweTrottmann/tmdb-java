@@ -1,5 +1,9 @@
 # Changelog
 
+## Next release
+
+* Update retrofit `2.11.0 -> 3.0.0`.
+
 ## 2.13.0 - 2025-10-22
 
 * Add `TvSeasonsService.translations` by @laurentblue in https://github.com/UweTrottmann/tmdb-java/pull/108
