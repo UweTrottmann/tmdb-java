@@ -14,8 +14,7 @@
 
     <properties>
         <!-- https://lysine.dev/okhttp/changelogs/changelog/ -->
-        <!-- Upgrading to 5.x requires dealing with Kotlin Multiplatform stuff. Let consuming projects do that. -->
-        <versions.okhttp>4.12.0</versions.okhttp>
+        <versions.okhttp>5.5.1</versions.okhttp>
         <!-- https://github.com/lysine-dev/retrofit/blob/trunk/CHANGELOG.md -->
         <versions.retrofit>3.0.0</versions.retrofit>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
@@ -58,6 +57,15 @@
             <groupId>com.squareup.okhttp3</groupId>
             <artifactId>okhttp</artifactId>
             <version>${versions.okhttp}</version>
+        </dependency>
+        <!-- okhttp is a Kotlin Multiplatform dependency, so Maven only sees its empty JAR. Explicitly select the
+             okhttp-jvm variant, but don't pass it on, so consuming Gradle projects still choose between okhttp-jvm or
+             okhttp-android. Consuming Maven projects also need to add an explicit dependency, see README. -->
+        <dependency>
+            <groupId>com.squareup.okhttp3</groupId>
+            <artifactId>okhttp-jvm</artifactId>
+            <version>${versions.okhttp}</version>
+            <optional>true</optional>
         </dependency>
         <!-- https://github.com/google/gson/releases -->
         <dependency>

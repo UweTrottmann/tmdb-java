@@ -22,6 +22,13 @@ or your Maven project:
     <artifactId>tmdb-java</artifactId>
     <version>2.14.0</version>
 </dependency>
+
+<!-- Select between okhttp-android and okhttp-jvm, for Maven projects likely okhttp-jvm. -->
+<dependency>
+    <groupId>com.squareup.okhttp3</groupId>
+    <artifactId>okhttp-jvm</artifactId>
+    <version>5.5.1</version>
+</dependency>
 ```
 
 Use like any other retrofit2 based service. For example:

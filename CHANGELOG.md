@@ -1,5 +1,10 @@
 # Changelog
 
+## Next release
+
+* Update OkHttp `4.12.0 -> 5.5.1`. For consuming Maven projects, this requires to add a dependency on `okhttp-jvm`.
+  See the [README](README.md).
+
 ## 2.14.0 - 2026-12-02
 
 * Update retrofit `2.11.0 -> 3.0.0`.
